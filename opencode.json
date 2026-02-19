@@ -1,8 +1,13 @@
 {
+  "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "context7": {
       "type": "local",
-      "command": ["npx", "-y", "@upstash/context7-mcp"],
+      "command": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp"
+      ],
       "enabled": true,
       "environment": {}
     },
@@ -13,13 +18,24 @@
     },
     "convex": {
       "type": "local",
-      "command": ["npx", "-y", "convex@latest", "mcp", "start"],
+      "command": [
+        "npx",
+        "-y",
+        "convex@latest",
+        "mcp",
+        "start"
+      ],
       "enabled": true,
       "environment": {}
     },
     "shadcn": {
       "type": "local",
-      "command": ["npx", "-y", "shadcn@latest", "mcp"],
+      "command": [
+        "bunx",
+        "-y",
+        "shadcn@latest",
+        "mcp"
+      ],
       "enabled": true,
       "environment": {}
     },
@@ -27,6 +43,23 @@
       "type": "remote",
       "url": "https://mcp.inkeep.com/better-auth/mcp",
       "enabled": true
+    }
+  },
+  "provider": {
+    "nvidia": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Nvidia AI",
+      "options": {
+        "baseURL": "https://integrate.api.nvidia.com/v1/chat/completions",
+        "headers": {
+          "Authorization": "Bearer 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"
+        }
+      },
+      "models": {
+        "qwen3.5": {
+          "name": "Qwen3.5-397B-A17B"
+        }
+      }
     }
   }
 }
