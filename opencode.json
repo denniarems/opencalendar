@@ -3,13 +3,23 @@
   "mcp": {
     "context7": {
       "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@upstash/context7-mcp"
-      ],
+      "command": ["npx", "-y", "@upstash/context7-mcp"],
       "enabled": true,
       "environment": {}
+    },
+    "augment-context-engine": {
+      "type": "local",
+      "command": ["auggie", "--mcp", "--mcp-auto-workspace"],
+      "enabled": true
+    },
+    "MiniMax": {
+      "type": "local",
+      "command": ["uvx", "minimax-coding-plan-mcp", "-y"],
+      "environment": {
+        "MINIMAX_API_KEY": "sk-cp-frgTnidLBpm60-6L7qtA7kwUmDutetFfxGf7VZZLRG0zW-OxJoYErPSHgh4E7G9Tyq7MRBdCeblLs4_UQNyZcNpXOnK3rtMULyR2Cb0OkkvqPD7Yl_XHw5I",
+        "MINIMAX_API_HOST": "https://api.minimax.io"
+      },
+      "enabled": true
     },
     "cloudflare-docs": {
       "type": "remote",
@@ -18,24 +28,13 @@
     },
     "convex": {
       "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "convex@latest",
-        "mcp",
-        "start"
-      ],
+      "command": ["npx", "-y", "convex@latest", "mcp", "start"],
       "enabled": true,
       "environment": {}
     },
     "shadcn": {
       "type": "local",
-      "command": [
-        "bunx",
-        "-y",
-        "shadcn@latest",
-        "mcp"
-      ],
+      "command": ["bunx", "-y", "shadcn@latest", "mcp"],
       "enabled": true,
       "environment": {}
     },

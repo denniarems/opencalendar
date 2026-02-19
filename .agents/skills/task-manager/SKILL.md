@@ -248,9 +248,9 @@ plans\tasks.json backed up to: plans\tasks.json.2024-01-15.backup
 | ID       | Rule                                                    | Enforcement |
 | -------- | ------------------------------------------------------- | ----------- |
 | RULE-001 | Never mark parent complete before all children complete | Automatic   |
-| RULE-002 | Always update plans\tasks.json after any work                 | Manual      |
-| RULE-003 | Maintain valid JSON in plans\tasks.json at all times          | Automatic   |
-| RULE-004 | Create backup before modifying plans\tasks.json               | Automatic   |
+| RULE-002 | Always update plans\tasks.json after any work           | Manual      |
+| RULE-003 | Maintain valid JSON in plans\tasks.json at all times    | Automatic   |
+| RULE-004 | Create backup before modifying plans\tasks.json         | Automatic   |
 
 ### High Priority Rules
 

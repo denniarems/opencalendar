@@ -4,9 +4,9 @@ import { z } from "zod";
 export const env = createEnv({
   clientPrefix: "VITE_",
   client: {
-    VITE_CONVEX_URL: z.url(),
-    VITE_CONVEX_SITE_URL: z.url(),
+    VITE_CONVEX_URL: z.string().url(),
+    VITE_CONVEX_SITE_URL: z.string().url(),
   },
-  runtimeEnv: (import.meta as any).env,
+  runtimeEnv: import.meta.env,
   emptyStringAsUndefined: true,
 });

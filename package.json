@@ -13,7 +13,8 @@
       "convex": "^1.31.2",
       "better-auth": "1.4.9",
       "@convex-dev/better-auth": "^0.10.9",
-      "alchemy": "^0.82.1"
+      "alchemy": "^0.82.1",
+      "googleapis": "^144.0.0"
     }
   },
   "type": "module",
@@ -25,7 +26,9 @@
     "dev:web": "turbo -F web dev",
     "dev:server": "turbo -F @opencalendar/backend dev",
     "dev:setup": "turbo -F @opencalendar/backend dev:setup",
-    "deploy": "turbo -F @opencalendar/infra deploy",
+    "deploy": "turbo run deploy",
+    "deploy:web": "turbo -F web deploy",
+    "deploy:backend": "turbo -F @opencalendar/backend deploy",
     "destroy": "turbo -F @opencalendar/infra destroy",
     "check": "oxlint && oxfmt --write"
   },

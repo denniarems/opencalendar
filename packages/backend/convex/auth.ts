@@ -20,6 +20,12 @@ function createAuth(ctx: GenericCtx<DataModel>) {
       enabled: true,
       requireEmailVerification: false,
     },
+    socialProviders: {
+      google: {
+        clientId: process.env.GOOGLE_CLIENT_ID!,
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      },
+    },
     plugins: [
       crossDomain({ siteUrl }),
       convex({
@@ -38,3 +44,5 @@ export const getCurrentUser = query({
     return await authComponent.safeGetAuthUser(ctx);
   },
 });
+
+export type Session = Awaited<ReturnType<typeof authComponent.safeGetAuthUser>>;

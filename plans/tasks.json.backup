@@ -1,0 +1,3370 @@
+{
+  "project": "OpenCalendar - YouCanBook.me Clone MVP",
+  "version": "1.0.0",
+  "architecture": {
+    "frontend": "React 19 + TanStack Router + Vite",
+    "backend": "Convex",
+    "styling": "TailwindCSS v4 + shadcn/ui",
+    "auth": "Better Auth",
+    "build": "Turborepo + Bun"
+  },
+  "tasks": [
+    {
+      "id": "MAIN-001",
+      "title": "Database Schema & Convex Backend Setup",
+      "description": "Design and implement the complete Convex database schema for users, calendars, availability rules, and bookings",
+      "priority": "P0",
+      "estimatedHours": 24,
+      "status": "complete",
+      "subtasks": [
+        {
+          "id": "SUB-001-01",
+          "title": "Core Schema Definition",
+          "description": "Define all Convex database collections with proper types and indexes",
+          "priority": "P0",
+          "estimatedHours": 8,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-001-01-01",
+              "title": "Users Collection Schema",
+              "description": "Create users table schema with auth integration fields",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-01-01-01",
+                  "title": "Define users document type in schema.ts",
+                  "description": "Create TypeScript interface for User document with fields: _id, authId, email, name, avatarUrl, createdAt, updatedAt, timezone, isEmailVerified",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-01-02",
+                  "title": "Add users table to Convex schema definition",
+                  "description": "Use defineTable to create users collection with proper field types (string, number, boolean, any)",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-01-03",
+                  "title": "Create indexes for users collection",
+                  "description": "Add indexes on authId (unique), email (unique), and createdAt fields for efficient querying",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-01-04",
+                  "title": "Export User type from schema module",
+                  "description": "Create and export Doc<'users'> type for use across the application",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-01-05",
+                  "title": "Write TypeScript unit tests for users schema",
+                  "description": "Validate schema types compile correctly and indexes are properly defined",
+                  "filePath": "packages/backend/convex/__tests__/schema.test.ts",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-01-02",
+              "title": "Calendars Collection Schema",
+              "description": "Create calendars table for storing connected external calendar accounts",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-01-02-01",
+                  "title": "Define calendars document type",
+                  "description": "Create TypeScript interface with fields: _id, userId, provider, externalCalendarId, accessToken, refreshToken, tokenExpiresAt, syncStatus, lastSyncedAt, createdAt",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-02-02",
+                  "title": "Add calendars table to schema",
+                  "description": "Use defineTable with proper field types including encrypted token fields",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-02-03",
+                  "title": "Create indexes for calendars collection",
+                  "description": "Add indexes on userId, provider, externalCalendarId, and syncStatus fields",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-02-04",
+                  "title": "Define SyncStatus enum type",
+                  "description": "Create TypeScript union type for syncStatus: 'active' | 'inactive' | 'error' | 'syncing'",
+                  "filePath": "packages/backend/convex/types.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-02-05",
+                  "title": "Export Calendar type from schema module",
+                  "description": "Create and export Doc<'calendars'> type for application use",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-01-03",
+              "title": "Availability Rules Collection Schema",
+              "description": "Create availabilityRules table for storing user booking availability",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-01-03-01",
+                  "title": "Define availabilityRules document type",
+                  "description": "Create interface with fields: _id, userId, dayOfWeek (0-6), startTime (minutes), endTime (minutes), isRecurring, startDate, endDate, isActive, createdAt",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-03-02",
+                  "title": "Add availabilityRules table to schema",
+                  "description": "Use defineTable with number types for time storage (minutes from midnight)",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-03-03",
+                  "title": "Create indexes for availabilityRules",
+                  "description": "Add indexes on userId, dayOfWeek, isActive, and composite index on userId+dayOfWeek",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-03-04",
+                  "title": "Define DayOfWeek enum type",
+                  "description": "Create TypeScript union type for dayOfWeek: 0 (Sunday) through 6 (Saturday)",
+                  "filePath": "packages/backend/convex/types.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-03-05",
+                  "title": "Export AvailabilityRule type from schema",
+                  "description": "Create and export Doc<'availabilityRules'> type for application use",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-01-04",
+              "title": "Bookings Collection Schema",
+              "description": "Create bookings table for storing confirmed appointments",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-01-04-01",
+                  "title": "Define bookings document type",
+                  "description": "Create interface with fields: _id, ownerId, bookerId, bookerEmail, bookerName, startTime, endTime, status, externalEventId, notes, createdAt, updatedAt",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-04-02",
+                  "title": "Add bookings table to schema",
+                  "description": "Use defineTable with number types for timestamps (milliseconds epoch)",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-04-03",
+                  "title": "Create indexes for bookings collection",
+                  "description": "Add indexes on ownerId, bookerId, status, startTime, and composite index on ownerId+startTime",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-04-04",
+                  "title": "Define BookingStatus enum type",
+                  "description": "Create TypeScript union type: 'confirmed' | 'cancelled' | 'rescheduled' | 'pending'",
+                  "filePath": "packages/backend/convex/types.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-01-04-05",
+                  "title": "Export Booking type from schema",
+                  "description": "Create and export Doc<'bookings'> type for application use",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-001-02",
+          "title": "Convex Query Functions",
+          "description": "Implement all read operations for data retrieval",
+          "priority": "P0",
+          "estimatedHours": 8,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-001-02-01",
+              "title": "User Queries",
+              "description": "Create query functions for user data retrieval",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-02-01-01",
+                  "title": "Create getCurrentUser query",
+                  "description": "Implement query that fetches user by authId from Better Auth session",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-01-02",
+                  "title": "Create getUserByAuthId query",
+                  "description": "Implement query that fetches user document by authId with proper error handling",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-01-03",
+                  "title": "Create getUserByEmail query",
+                  "description": "Implement query that fetches user by email address for admin/lookup purposes",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-01-04",
+                  "title": "Create getUserProfile query",
+                  "description": "Implement query that returns public profile data (name, avatar, timezone) without sensitive fields",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-02-02",
+              "title": "Calendar Queries",
+              "description": "Create query functions for calendar data retrieval",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-02-02-01",
+                  "title": "Create getConnectedCalendars query",
+                  "description": "Implement query that fetches all calendars for current user, excluding tokens",
+                  "filePath": "packages/backend/convex/calendars.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-02-02",
+                  "title": "Create getCalendarById query",
+                  "description": "Implement query that fetches single calendar by ID with ownership validation",
+                  "filePath": "packages/backend/convex/calendars.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-02-03",
+                  "title": "Create getCalendarWithTokens query",
+                  "description": "Implement internal query that fetches calendar with tokens for sync operations (protected)",
+                  "filePath": "packages/backend/convex/calendars.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-02-04",
+                  "title": "Create getSyncStatus query",
+                  "description": "Implement query that returns sync status for all user calendars",
+                  "filePath": "packages/backend/convex/calendars.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-02-03",
+              "title": "Availability Queries",
+              "description": "Create query functions for availability rules retrieval",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-02-03-01",
+                  "title": "Create getAvailabilityRules query",
+                  "description": "Implement query that fetches all active availability rules for a user",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-03-02",
+                  "title": "Create getAvailabilityByDay query",
+                  "description": "Implement query that fetches rules for specific day of week",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-03-03",
+                  "title": "Create getAvailableSlots query",
+                  "description": "Implement query that calculates available time slots for a date range based on rules and existing bookings",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-03-04",
+                  "title": "Create isSlotAvailable query",
+                  "description": "Implement query that checks if a specific time slot is available for booking",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-02-04",
+              "title": "Booking Queries",
+              "description": "Create query functions for booking data retrieval",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-02-04-01",
+                  "title": "Create getBookings query",
+                  "description": "Implement query that fetches all bookings for current user with pagination",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-04-02",
+                  "title": "Create getUpcomingBookings query",
+                  "description": "Implement query that fetches bookings with startTime > now, sorted ascending",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-04-03",
+                  "title": "Create getBookingById query",
+                  "description": "Implement query that fetches single booking by ID with ownership validation",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-02-04-04",
+                  "title": "Create getPublicBookingPage query",
+                  "description": "Implement query that fetches public booking page data by user slug/email",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-001-03",
+          "title": "Convex Mutation Functions",
+          "description": "Implement all write operations for data modification",
+          "priority": "P0",
+          "estimatedHours": 8,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-001-03-01",
+              "title": "User Mutations",
+              "description": "Create mutation functions for user data modification",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-03-01-01",
+                  "title": "Create createUser mutation",
+                  "description": "Implement mutation that creates new user document after Better Auth registration",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-01-02",
+                  "title": "Create updateUser mutation",
+                  "description": "Implement mutation that updates user profile fields with validation",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-01-03",
+                  "title": "Create updateUserTimezone mutation",
+                  "description": "Implement mutation that updates user timezone preference",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-01-04",
+                  "title": "Create deleteUser mutation",
+                  "description": "Implement mutation that soft-deletes user and cascades to related data",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-03-02",
+              "title": "Calendar Mutations",
+              "description": "Create mutation functions for calendar connection management",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-03-02-01",
+                  "title": "Create connectCalendar mutation",
+                  "description": "Implement mutation that stores OAuth tokens and calendar info after Google auth flow",
+                  "filePath": "packages/backend/convex/calendars.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-02-02",
+                  "title": "Create updateCalendarTokens mutation",
+                  "description": "Implement mutation that refreshes OAuth tokens when expired",
+                  "filePath": "packages/backend/convex/calendars.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-02-03",
+                  "title": "Create disconnectCalendar mutation",
+                  "description": "Implement mutation that removes calendar connection and revokes tokens",
+                  "filePath": "packages/backend/convex/calendars.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-02-04",
+                  "title": "Create updateSyncStatus mutation",
+                  "description": "Implement mutation that updates calendar sync status and lastSyncedAt timestamp",
+                  "filePath": "packages/backend/convex/calendars.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-03-03",
+              "title": "Availability Mutations",
+              "description": "Create mutation functions for availability rules management",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-03-03-01",
+                  "title": "Create createAvailabilityRule mutation",
+                  "description": "Implement mutation that adds new availability rule with conflict validation",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-03-02",
+                  "title": "Create updateAvailabilityRule mutation",
+                  "description": "Implement mutation that updates existing rule with validation",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-03-03",
+                  "title": "Create deleteAvailabilityRule mutation",
+                  "description": "Implement mutation that removes availability rule by ID",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-03-04",
+                  "title": "Create bulkUpdateAvailability mutation",
+                  "description": "Implement mutation that updates multiple rules in single transaction",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-001-03-04",
+              "title": "Booking Mutations",
+              "description": "Create mutation functions for booking management",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-001-03-04-01",
+                  "title": "Create createBooking mutation",
+                  "description": "Implement transactional mutation that creates booking with slot availability check",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-04-02",
+                  "title": "Create cancelBooking mutation",
+                  "description": "Implement mutation that cancels booking and updates status, triggers calendar sync",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-04-03",
+                  "title": "Create rescheduleBooking mutation",
+                  "description": "Implement transactional mutation that updates booking time with availability check",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-001-03-04-04",
+                  "title": "Create updateBookingStatus mutation",
+                  "description": "Implement mutation that updates booking status with audit logging",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAIN-002",
+      "title": "Authentication & User Management",
+      "description": "Implement Better Auth integration with Convex for complete user authentication flow",
+      "priority": "P0",
+      "estimatedHours": 20,
+      "status": "complete",
+      "subtasks": [
+        {
+          "id": "SUB-002-01",
+          "title": "Better Auth Configuration",
+          "description": "Set up Better Auth with Convex backend integration",
+          "priority": "P0",
+          "estimatedHours": 6,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-002-01-01",
+              "title": "Better Auth Server Setup",
+              "description": "Configure Better Auth server instance with Convex adapter",
+              "priority": "P0",
+              "estimatedHours": 2,
+"status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-02-01-01",
+                  "title": "Create SyncService class",
+                  "description": "Build main sync service class with methods for pull and push operations",
+                  "filePath": "packages/backend/convex/lib/sync-service.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-01-02",
+                  "title": "Implement sync state management",
+                  "description": "Create system to track last sync timestamp and sync token per calendar",
+                  "filePath": "packages/backend/convex/lib/sync-service.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-01-03",
+                  "title": "Create sync job queue",
+                  "description": "Implement queue system for managing sync operations",
+                  "filePath": "packages/backend/convex/lib/sync-queue.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-01-04",
+                  "title": "Implement sync logging",
+                  "description": "Create logging system for tracking sync operations and errors",
+                  "filePath": "packages/backend/convex/lib/sync-logger.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-01-05",
+                  "title": "Create sync status UI component",
+                  "description": "Build component showing current sync status and last sync time",
+                  "filePath": "apps/web/src/components/calendars/sync-status.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-003-02-02",
+              "title": "Pull Sync (Google to Convex)",
+              "description": "Implement fetching events from Google Calendar to Convex",
+              "priority": "P0",
+              "estimatedHours": 6,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-02-02-01",
+                  "title": "Create fetchCalendarEvents function",
+                  "description": "Implement function to fetch events from Google Calendar API with pagination",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 1.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-02-02",
+                  "title": "Implement incremental sync with syncToken",
+                  "description": "Use Google syncToken for efficient incremental updates",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-02-03",
+                  "title": "Create event transformation logic",
+                  "description": "Transform Google Calendar events to Convex booking format",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-02-04",
+                  "title": "Implement conflict detection",
+                  "description": "Detect and handle conflicts between Convex bookings and Google events",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-02-05",
+                  "title": "Create batch insert for events",
+                  "description": "Implement efficient batch insertion of events to Convex",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-02-02-06",
+                  "title": "Implement webhook fallback polling",
+                  "description": "Create periodic polling as fallback for unreliable webhooks",
+                  "filePath": "packages/backend/convex/cron.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-003-02-03",
+              "title": "Push Sync (Convex to Google)",
+              "description": "Implement creating/updating events in Google Calendar from Convex",
+              "priority": "P0",
+              "estimatedHours": 6,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-002-01-02-01",
+                  "title": "Create Google Cloud Console project",
+                  "description": "Set up new project in Google Cloud Console for OAuth credentials",
+                  "filePath": "DOCUMENTATION",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-002-01-02-02",
+                  "title": "Configure OAuth consent screen",
+                  "description": "Set up OAuth consent screen with app name, logo, and required scopes",
+                  "filePath": "GOOGLE_CLOUD_CONSOLE",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-002-01-02-03",
+                  "title": "Create OAuth 2.0 credentials",
+                  "description": "Generate client ID and secret for web application",
+                  "filePath": "GOOGLE_CLOUD_CONSOLE",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-002-01-02-04",
+                  "title": "Configure Google OAuth scopes",
+                  "description": "Request calendar.readonly and calendar.events scopes for sync functionality",
+                  "filePath": "packages/backend/convex/auth.ts",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-002-01-02-05",
+                  "title": "Store OAuth credentials securely",
+                  "description": "Add Google OAuth credentials to environment variables with proper encryption",
+                  "filePath": "packages/env/.env.example",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-002-01-03",
+              "title": "Session Management",
+              "description": "Implement session handling between Better Auth and Convex",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-002-01-03-01",
+                  "title": "Create getSession query",
+                  "description": "Implement Convex query that retrieves current user session from Better Auth",
+                  "filePath": "packages/backend/convex/auth.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-01-03-02",
+                  "title": "Create session validation middleware",
+                  "description": "Implement middleware that validates session before protected mutations",
+                  "filePath": "packages/backend/convex/auth.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-01-03-03",
+                  "title": "Implement session refresh logic",
+                  "description": "Create logic to refresh session tokens before expiration",
+                  "filePath": "packages/backend/convex/auth.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-01-03-04",
+                  "title": "Create session cleanup cron job",
+                  "description": "Set up scheduled function to clean up expired sessions from database",
+                  "filePath": "packages/backend/convex/cron.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-002-02",
+          "title": "Auth UI Components",
+          "description": "Build authentication UI components with shadcn/ui",
+          "priority": "P0",
+          "estimatedHours": 8,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-002-02-01",
+              "title": "Sign In Component",
+              "description": "Create sign in form with email/password and Google OAuth options",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-002-02-01-01",
+                  "title": "Create SignInForm component structure",
+                  "description": "Build React component with email and password input fields using shadcn Form",
+                  "filePath": "apps/web/src/components/sign-in-form.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-01-02",
+                  "title": "Implement form validation with Zod",
+                  "description": "Add Zod schema for email/password validation with error messages",
+                  "filePath": "apps/web/src/components/sign-in-form.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-01-03",
+                  "title": "Create Google Sign In button",
+                  "description": "Build styled button component that triggers Google OAuth flow",
+                  "filePath": "apps/web/src/components/auth/google-sign-in-button.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-01-04",
+                  "title": "Implement form submission handler",
+                  "description": "Connect form to Better Auth signIn mutation with loading and error states",
+                  "filePath": "apps/web/src/components/sign-in-form.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-01-05",
+                  "title": "Add redirect logic after successful sign in",
+                  "description": "Implement navigation to dashboard after authentication success",
+                  "filePath": "apps/web/src/components/sign-in-form.tsx",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-002-02-02",
+              "title": "Sign Up Component",
+              "description": "Create sign up form with email verification flow",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-002-02-02-01",
+                  "title": "Create SignUpForm component structure",
+                  "description": "Build React component with name, email, password, and confirm password fields",
+                  "filePath": "apps/web/src/components/sign-up-form.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-02-02",
+                  "title": "Implement password strength validation",
+                  "description": "Add Zod schema with password requirements (8+ chars, number, special char)",
+                  "filePath": "apps/web/src/components/sign-up-form.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-02-03",
+                  "title": "Create email verification UI",
+                  "description": "Build component that shows verification email sent message and resend option",
+                  "filePath": "apps/web/src/components/auth/email-verification.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-02-04",
+                  "title": "Implement sign up mutation handler",
+                  "description": "Connect form to Better Auth signUp mutation with error handling",
+                  "filePath": "apps/web/src/components/sign-up-form.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-02-05",
+                  "title": "Create Convex user document on sign up",
+                  "description": "Trigger createUser mutation after successful Better Auth registration",
+                  "filePath": "apps/web/src/components/auth/sign-up-form.tsx",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-002-02-03",
+              "title": "Auth Layout & Guards",
+              "description": "Create authentication layout and protected route guards",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-002-02-03-01",
+                  "title": "Create AuthLayout component",
+                  "description": "Build centered layout wrapper for auth pages with logo and branding",
+                  "filePath": "apps/web/src/components/layout/auth-layout.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-03-02",
+                  "title": "Create ProtectedRoute component",
+                  "description": "Build HOC that redirects unauthenticated users to sign in page",
+                  "filePath": "apps/web/src/components/auth/protected-route.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-03-03",
+                  "title": "Implement session check hook",
+                  "description": "Create useSession hook that fetches and caches current user session",
+                  "filePath": "apps/web/src/hooks/use-session.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-02-03-04",
+                  "title": "Create sign out functionality",
+                  "description": "Implement sign out button and mutation to clear session",
+                  "filePath": "apps/web/src/components/user-menu.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-002-03",
+          "title": "Auth Routes & Navigation",
+          "description": "Set up TanStack Router routes for authentication pages",
+          "priority": "P0",
+          "estimatedHours": 6,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-002-03-01",
+              "title": "Auth Route Configuration",
+              "description": "Configure TanStack Router routes for auth pages",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-002-03-01-01",
+                  "title": "Create sign in route",
+                  "description": "Set up /auth/sign-in route with SignInForm component",
+                  "filePath": "apps/web/src/routes/auth/sign-in.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-03-01-02",
+                  "title": "Create sign up route",
+                  "description": "Set up /auth/sign-up route with SignUpForm component",
+                  "filePath": "apps/web/src/routes/auth/sign-up.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-03-01-03",
+                  "title": "Create email verification route",
+                  "description": "Set up /auth/verify-email route for email confirmation",
+                  "filePath": "apps/web/src/routes/auth/verify-email.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-03-01-04",
+                  "title": "Create password reset routes",
+                  "description": "Set up /auth/forgot-password and /auth/reset-password routes",
+                  "filePath": "apps/web/src/routes/auth/forgot-password.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-002-03-01-05",
+                  "title": "Configure route guards in router",
+                  "description": "Add beforeLoad guards to protect authenticated routes",
+                  "filePath": "apps/web/src/router.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-002-03-02",
+              "title": "Post-Auth Routes",
+              "description": "Set up routes for authenticated user pages",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-002-03-02-01",
+                  "title": "Create dashboard route",
+                  "description": "Set up /dashboard route as main authenticated landing page",
+                  "filePath": "apps/web/src/routes/dashboard.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-03-02-02",
+                  "title": "Create settings route",
+                  "description": "Set up /settings route for user profile and preferences",
+                  "filePath": "apps/web/src/routes/settings.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-03-02-03",
+                  "title": "Create bookings management route",
+                  "description": "Set up /bookings route for viewing and managing appointments",
+                  "filePath": "apps/web/src/routes/bookings.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-03-02-04",
+                  "title": "Create calendar connection route",
+                  "description": "Set up /calendars route for managing connected calendars",
+                  "filePath": "apps/web/src/routes/calendars.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-002-03-02-05",
+                  "title": "Create public booking page route",
+                  "description": "Set up /:username dynamic route for public booking pages",
+                  "filePath": "apps/web/src/routes/$username.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAIN-003",
+      "title": "Google Calendar Integration",
+      "description": "Implement Google Calendar API integration for two-way synchronization",
+      "priority": "P0",
+      "estimatedHours": 32,
+      "status": "complete",
+      "subtasks": [
+        {
+          "id": "SUB-003-01",
+          "title": "Google Calendar API Setup",
+          "description": "Configure Google Calendar API access and OAuth flow",
+          "priority": "P0",
+          "estimatedHours": 8,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-003-01-01",
+              "title": "Google API Client Configuration",
+              "description": "Set up Google API client for server-side calendar operations",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-01-01-01",
+                  "title": "Install Google APIs npm package",
+                  "description": "Add googleapis package to backend dependencies",
+                  "filePath": "packages/backend/package.json",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-01-01-02",
+                  "title": "Create Google Calendar client factory",
+                  "description": "Build function that creates authenticated calendar client from OAuth tokens",
+                  "filePath": "packages/backend/convex/lib/google-calendar.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-01-01-03",
+                  "title": "Implement token refresh logic",
+                  "description": "Create function to refresh expired OAuth tokens using refresh token",
+                  "filePath": "packages/backend/convex/lib/google-calendar.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-01-01-04",
+                  "title": "Create calendar list fetch function",
+                  "description": "Implement function to fetch all calendars from Google account",
+                  "filePath": "packages/backend/convex/lib/google-calendar.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-01-01-05",
+                  "title": "Add error handling for API rate limits",
+                  "description": "Implement retry logic with exponential backoff for 429 errors",
+                  "filePath": "packages/backend/convex/lib/google-calendar.ts",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-003-01-02",
+              "title": "OAuth Flow Implementation",
+              "description": "Implement complete OAuth 2.0 flow for Google Calendar access",
+              "priority": "P0",
+              "estimatedHours": 3,
+"status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-01-01-05",
+                  "title": "Add error handling for API rate limits",
+                  "description": "Implement retry logic with exponential backoff for 429 errors",
+                  "filePath": "packages/backend/convex/lib/google-calendar.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-003-01-03",
+              "title": "API Quota Management",
+              "description": "Implement quota tracking and rate limit handling",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-01-03-01",
+                  "title": "Create quota tracking system",
+                  "description": "Implement counter for daily API calls per user and project",
+                  "filePath": "packages/backend/convex/lib/quota.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-01-03-02",
+                  "title": "Implement rate limit middleware",
+                  "description": "Create middleware that checks quota before API calls",
+                  "filePath": "packages/backend/convex/lib/quota.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-01-03-03",
+                  "title": "Create quota exceeded UI component",
+                  "description": "Build component that shows user when quota is exceeded",
+                  "filePath": "apps/web/src/components/calendars/quota-exceeded.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-003-01-03-04",
+                  "title": "Set up quota reset cron job",
+                  "description": "Create scheduled function to reset daily quotas at midnight UTC",
+                  "filePath": "packages/backend/convex/cron.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-003-02",
+          "title": "Calendar Synchronization Engine",
+          "description": "Build two-way sync between Convex and Google Calendar",
+          "priority": "P0",
+          "estimatedHours": 16,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-003-02-01",
+              "title": "Sync Service Architecture",
+              "description": "Design and implement sync service structure",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-02-01-01",
+                  "title": "Create SyncService class",
+                  "description": "Build main sync service class with methods for pull and push operations",
+                  "filePath": "packages/backend/convex/lib/sync-service.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-01-02",
+                  "title": "Implement sync state management",
+                  "description": "Create system to track last sync timestamp and sync token per calendar",
+                  "filePath": "packages/backend/convex/lib/sync-service.ts",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-01-03",
+                  "title": "Create sync job queue",
+                  "description": "Implement queue system for managing sync operations",
+                  "filePath": "packages/backend/convex/lib/sync-queue.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-01-04",
+                  "title": "Implement sync logging",
+                  "description": "Create logging system for tracking sync operations and errors",
+                  "filePath": "packages/backend/convex/lib/sync-logger.ts",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-01-05",
+                  "title": "Create sync status UI component",
+                  "description": "Build component showing current sync status and last sync time",
+                  "filePath": "apps/web/src/components/calendars/sync-status.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-003-02-02",
+              "title": "Pull Sync (Google to Convex)",
+              "description": "Implement fetching events from Google Calendar to Convex",
+              "priority": "P0",
+              "estimatedHours": 6,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-02-02-01",
+                  "title": "Create fetchCalendarEvents function",
+                  "description": "Implement function to fetch events from Google Calendar API with pagination",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 1.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-02-02",
+                  "title": "Implement incremental sync with syncToken",
+                  "description": "Use Google syncToken for efficient incremental updates",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-02-03",
+                  "title": "Create event transformation logic",
+                  "description": "Transform Google Calendar events to Convex booking format",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-02-04",
+                  "title": "Implement conflict detection",
+                  "description": "Detect and handle conflicts between Convex bookings and Google events",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-02-05",
+                  "title": "Create batch insert for events",
+                  "description": "Implement efficient batch insertion of events to Convex",
+                  "filePath": "packages/backend/convex/lib/sync-pull.ts",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-02-06",
+                  "title": "Implement webhook fallback polling",
+                  "description": "Create periodic polling as fallback for unreliable webhooks",
+                  "filePath": "packages/backend/convex/cron.ts",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-003-02-03",
+              "title": "Push Sync (Convex to Google)",
+              "description": "Implement creating/updating events in Google Calendar from Convex",
+              "priority": "P0",
+              "estimatedHours": 6,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-02-03-01",
+                  "title": "Create createGoogleEvent function",
+                  "description": "Implement function to create new event in Google Calendar from booking",
+                  "filePath": "packages/backend/convex/lib/sync-push.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-03-02",
+                  "title": "Create updateGoogleEvent function",
+                  "description": "Implement function to update existing Google Calendar event",
+                  "filePath": "packages/backend/convex/lib/sync-push.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-03-03",
+                  "title": "Create deleteGoogleEvent function",
+                  "description": "Implement function to delete Google Calendar event on booking cancellation",
+                  "filePath": "packages/backend/convex/lib/sync-push.ts",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-03-04",
+                  "title": "Implement event mapping logic",
+                  "description": "Map Convex booking fields to Google Calendar event fields",
+                  "filePath": "packages/backend/convex/lib/sync-push.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-03-05",
+                  "title": "Create push sync trigger on booking mutation",
+                  "description": "Add sync trigger to createBooking, updateBooking, cancelBooking mutations",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-02-03-06",
+                  "title": "Implement push failure retry logic",
+                  "description": "Create retry mechanism for failed push operations with exponential backoff",
+                  "filePath": "packages/backend/convex/lib/sync-push.ts",
+                  "estimatedHours": 1.25,
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-003-03",
+          "title": "Calendar UI Components",
+          "description": "Build user interface for calendar management",
+          "priority": "P0",
+          "estimatedHours": 8,
+          "status": "pending",
+          "miniTasks": [
+            {
+              "id": "MINI-003-03-01",
+              "title": "Calendar Connection UI",
+              "description": "Create UI for connecting and managing calendar accounts",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-03-01-01",
+                  "title": "Create ConnectCalendarButton component",
+                  "description": "Build button that initiates Google OAuth flow for calendar connection",
+                  "filePath": "apps/web/src/components/calendars/connect-calendar-button.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-03-01-02",
+                  "title": "Create CalendarList component",
+                  "description": "Build list view showing all connected calendars with status",
+                  "filePath": "apps/web/src/components/calendars/calendar-list.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-03-01-03",
+                  "title": "Create CalendarCard component",
+                  "description": "Build card showing individual calendar info with disconnect option",
+                  "filePath": "apps/web/src/components/calendars/calendar-card.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-03-01-04",
+                  "title": "Implement calendar selection for sync",
+                  "description": "Add UI for selecting which Google calendars to sync",
+                  "filePath": "apps/web/src/components/calendars/calendar-selection.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-003-03-02",
+              "title": "Calendar View Components",
+              "description": "Create calendar visualization for availability and bookings",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-003-03-02-01",
+                  "title": "Create BookingCalendar component",
+                  "description": "Build interactive calendar showing available and booked slots",
+                  "filePath": "apps/web/src/components/calendar/booking-calendar.tsx",
+                  "estimatedHours": 1.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-03-02-02",
+                  "title": "Create TimeSlotPicker component",
+                  "description": "Build component for selecting available time slots",
+                  "filePath": "apps/web/src/components/calendar/time-slot-picker.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-03-02-03",
+                  "title": "Create AvailabilityGrid component",
+                  "description": "Build grid view for setting weekly availability patterns",
+                  "filePath": "apps/web/src/components/calendar/availability-grid.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-003-03-02-04",
+                  "title": "Implement calendar navigation controls",
+                  "description": "Add previous/next month navigation and today button",
+                  "filePath": "apps/web/src/components/calendar/calendar-navigation.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAIN-004",
+      "title": "Availability Management System",
+      "description": "Build complete availability rules and time slot management",
+      "priority": "P0",
+      "estimatedHours": 24,
+      "status": "complete",
+      "subtasks": [
+        {
+          "id": "SUB-004-01",
+          "title": "Availability Rules Engine",
+          "description": "Create backend logic for availability calculation",
+          "priority": "P0",
+          "estimatedHours": 10,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-004-01-01",
+              "title": "Time Slot Calculation Logic",
+              "description": "Implement algorithm for calculating available time slots",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-004-01-01-01",
+                  "title": "Create generateTimeSlots function",
+                  "description": "Build function that generates all possible time slots for a day based on availability rules",
+                  "filePath": "packages/backend/convex/lib/time-slots.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-01-02",
+                  "title": "Implement slot availability filtering",
+                  "description": "Filter out slots that conflict with existing bookings or calendar events",
+                  "filePath": "packages/backend/convex/lib/time-slots.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-01-03",
+                  "title": "Create timezone conversion utilities",
+                  "description": "Implement functions to convert times between user and booker timezones",
+                  "filePath": "packages/backend/convex/lib/timezone.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-01-04",
+                  "title": "Implement buffer time between bookings",
+                  "description": "Add configurable buffer time before and after bookings",
+                  "filePath": "packages/backend/convex/lib/time-slots.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-01-05",
+                  "title": "Create minimum notice period logic",
+                  "description": "Implement minimum advance booking time requirement",
+                  "filePath": "packages/backend/convex/lib/time-slots.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-004-01-02",
+              "title": "Availability Rules CRUD",
+              "description": "Implement full CRUD operations for availability rules",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-004-01-02-01",
+                  "title": "Create addAvailabilityRule mutation",
+                  "description": "Implement mutation to add new availability rule with validation",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-02-02",
+                  "title": "Create updateAvailabilityRule mutation",
+                  "description": "Implement mutation to update existing rule",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-02-03",
+                  "title": "Create deleteAvailabilityRule mutation",
+                  "description": "Implement mutation to remove availability rule",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-02-04",
+                  "title": "Create bulk availability operations",
+                  "description": "Implement mutation for setting multiple rules at once (e.g., copy week)",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-004-01-03",
+              "title": "Exception Handling",
+              "description": "Implement one-off availability exceptions",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-004-01-03-01",
+                  "title": "Create availability exceptions collection",
+                  "description": "Add exceptions table to schema for one-off availability changes",
+                  "filePath": "packages/backend/convex/schema.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-03-02",
+                  "title": "Create addException mutation",
+                  "description": "Implement mutation to add date-specific availability exception",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-03-03",
+                  "title": "Implement exception priority logic",
+                  "description": "Ensure exceptions override regular availability rules",
+                  "filePath": "packages/backend/convex/lib/time-slots.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-01-03-04",
+                  "title": "Create blackout dates feature",
+                  "description": "Implement feature to mark specific dates as completely unavailable",
+                  "filePath": "packages/backend/convex/availability.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-004-02",
+          "title": "Availability UI",
+          "description": "Build user interface for managing availability",
+          "priority": "P0",
+          "estimatedHours": 10,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-004-02-01",
+              "title": "Availability Settings Page",
+              "description": "Create main availability management interface",
+              "priority": "P0",
+              "estimatedHours": 5,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-004-02-01-01",
+                  "title": "Create AvailabilitySettings page component",
+                  "description": "Build main page layout for availability management",
+                  "filePath": "apps/web/src/routes/settings/availability.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-01-02",
+                  "title": "Create WeeklySchedule component",
+                  "description": "Build component showing all 7 days with time range inputs",
+                  "filePath": "apps/web/src/components/availability/weekly-schedule.tsx",
+                  "estimatedHours": 1.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-01-03",
+                  "title": "Create TimeRangeInput component",
+                  "description": "Build reusable time range picker input with shadcn Select",
+                  "filePath": "apps/web/src/components/availability/time-range-input.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-01-04",
+                  "title": "Implement save/cancel functionality",
+                  "description": "Add form submission with optimistic updates and error handling",
+                  "filePath": "apps/web/src/routes/settings/availability.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-01-05",
+                  "title": "Create availability preview",
+                  "description": "Build visual preview showing how availability appears to bookers",
+                  "filePath": "apps/web/src/components/availability/availability-preview.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-004-02-02",
+              "title": "Exception Management UI",
+              "description": "Create interface for managing availability exceptions",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-004-02-02-01",
+                  "title": "Create ExceptionCalendar component",
+                  "description": "Build calendar view for adding date-specific exceptions",
+                  "filePath": "apps/web/src/components/availability/exception-calendar.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-02-02",
+                  "title": "Create AddExceptionDialog component",
+                  "description": "Build dialog for adding new availability exception",
+                  "filePath": "apps/web/src/components/availability/add-exception-dialog.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-02-03",
+                  "title": "Create ExceptionList component",
+                  "description": "Build list view showing all upcoming exceptions with edit/delete",
+                  "filePath": "apps/web/src/components/availability/exception-list.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-004-02-03",
+              "title": "Booking Duration Settings",
+              "description": "Create UI for configuring booking duration options",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-004-02-03-01",
+                  "title": "Create DurationSettings component",
+                  "description": "Build component for setting default booking duration",
+                  "filePath": "apps/web/src/components/settings/duration-settings.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-03-02",
+                  "title": "Create BufferTimeSettings component",
+                  "description": "Build component for configuring buffer time between bookings",
+                  "filePath": "apps/web/src/components/settings/buffer-settings.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-03-03",
+                  "title": "Create MinimumNoticeSettings component",
+                  "description": "Build component for setting minimum advance booking time",
+                  "filePath": "apps/web/src/components/settings/notice-settings.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-02-03-04",
+                  "title": "Implement settings persistence",
+                  "description": "Connect settings to Convex mutations with validation",
+                  "filePath": "apps/web/src/components/settings/duration-settings.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-004-03",
+          "title": "Availability Validation",
+          "description": "Implement validation and conflict prevention",
+          "priority": "P0",
+          "estimatedHours": 4,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-004-03-01",
+              "title": "Rule Validation Logic",
+              "description": "Create validation for availability rules",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-004-03-01-01",
+                  "title": "Create validateAvailabilityRule function",
+                  "description": "Implement validation for rule time ranges and days",
+                  "filePath": "packages/backend/convex/lib/validation.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-03-01-02",
+                  "title": "Implement overlapping rule detection",
+                  "description": "Detect and prevent overlapping availability rules",
+                  "filePath": "packages/backend/convex/lib/validation.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-03-01-03",
+                  "title": "Create invalid rule error messages",
+                  "description": "Generate user-friendly error messages for validation failures",
+                  "filePath": "packages/backend/convex/lib/validation.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-03-01-04",
+                  "title": "Implement client-side validation",
+                  "description": "Add Zod validation schema for availability forms",
+                  "filePath": "apps/web/src/lib/validations/availability.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-004-03-02",
+              "title": "Double Booking Prevention",
+              "description": "Implement atomic operations to prevent double bookings",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-004-03-02-01",
+                  "title": "Create transactional booking creation",
+                  "description": "Use Convex transactions for atomic slot check and booking creation",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-03-02-02",
+                  "title": "Implement slot locking mechanism",
+                  "description": "Create temporary lock on slot during booking process",
+                  "filePath": "packages/backend/convex/lib/booking-lock.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-004-03-02-03",
+                  "title": "Create booking conflict error handling",
+                  "description": "Implement user-friendly error when slot is taken",
+                  "filePath": "apps/web/src/components/booking/booking-form.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAIN-005",
+      "title": "Booking Flow & Public Pages",
+      "description": "Implement complete booking flow and public booking page",
+      "priority": "P0",
+      "estimatedHours": 28,
+      "status": "complete",
+      "subtasks": [
+        {
+          "id": "SUB-005-01",
+          "title": "Public Booking Page",
+          "description": "Create public-facing booking page for each user",
+          "priority": "P0",
+          "estimatedHours": 12,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-005-01-01",
+              "title": "Booking Page Layout",
+              "description": "Design and build public booking page structure",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-005-01-01-01",
+                  "title": "Create public page route handler",
+                  "description": "Set up TanStack Router dynamic route for /:username booking pages",
+                  "filePath": "apps/web/src/routes/$username.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-01-02",
+                  "title": "Create BookingPageLayout component",
+                  "description": "Build responsive layout with user profile header and booking calendar",
+                  "filePath": "apps/web/src/components/booking/booking-page-layout.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-01-03",
+                  "title": "Create UserProfileHeader component",
+                  "description": "Build header showing user name, avatar, and booking description",
+                  "filePath": "apps/web/src/components/booking/user-profile-header.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-01-04",
+                  "title": "Implement page loading states",
+                  "description": "Add skeleton loaders for page content while fetching data",
+                  "filePath": "apps/web/src/routes/$username.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-01-05",
+                  "title": "Create 404 page for invalid usernames",
+                  "description": "Build error page shown when user doesn't exist",
+                  "filePath": "apps/web/src/components/errors/user-not-found.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-005-01-02",
+              "title": "Booking Calendar Display",
+              "description": "Build calendar showing available slots for booking",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-005-01-02-01",
+                  "title": "Create PublicBookingCalendar component",
+                  "description": "Build calendar optimized for public booking view",
+                  "filePath": "apps/web/src/components/booking/public-booking-calendar.tsx",
+                  "estimatedHours": 1.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-02-02",
+                  "title": "Implement available slot highlighting",
+                  "description": "Visually distinguish available slots from booked ones",
+                  "filePath": "apps/web/src/components/booking/public-booking-calendar.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-02-03",
+                  "title": "Create date selection interface",
+                  "description": "Build date picker for selecting booking date",
+                  "filePath": "apps/web/src/components/booking/date-picker.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-02-04",
+                  "title": "Implement timezone display",
+                  "description": "Show all times in booker's local timezone with timezone indicator",
+                  "filePath": "apps/web/src/components/booking/timezone-display.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-005-01-03",
+              "title": "Booking Form",
+              "description": "Create form for collecting booker information",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-005-01-03-01",
+                  "title": "Create BookingForm component",
+                  "description": "Build form with name, email, phone, and notes fields",
+                  "filePath": "apps/web/src/components/booking/booking-form.tsx",
+                  "estimatedHours": 1.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-03-02",
+                  "title": "Implement form validation with Zod",
+                  "description": "Add validation for required fields and email format",
+                  "filePath": "apps/web/src/components/booking/booking-form.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-03-03",
+                  "title": "Create booking confirmation step",
+                  "description": "Build review step showing booking details before submission",
+                  "filePath": "apps/web/src/components/booking/booking-review.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-01-03-04",
+                  "title": "Implement success message display",
+                  "description": "Show confirmation message after successful booking",
+                  "filePath": "apps/web/src/components/booking/booking-success.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-005-02",
+          "title": "Booking Management Dashboard",
+          "description": "Build dashboard for users to manage their bookings",
+          "priority": "P0",
+          "estimatedHours": 10,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-005-02-01",
+              "title": "Bookings List View",
+              "description": "Create list view of all bookings",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-005-02-01-01",
+                  "title": "Create BookingsList component",
+                  "description": "Build paginated list showing all upcoming bookings",
+                  "filePath": "apps/web/src/components/bookings/bookings-list.tsx",
+                  "estimatedHours": 1.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-01-02",
+                  "title": "Create BookingCard component",
+                  "description": "Build card showing individual booking details",
+                  "filePath": "apps/web/src/components/bookings/booking-card.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-01-03",
+                  "title": "Implement booking filters",
+                  "description": "Add filters for upcoming, past, cancelled bookings",
+                  "filePath": "apps/web/src/components/bookings/booking-filters.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-01-04",
+                  "title": "Create booking search functionality",
+                  "description": "Add search by booker name or email",
+                  "filePath": "apps/web/src/components/bookings/booking-search.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-005-02-02",
+              "title": "Booking Actions",
+              "description": "Implement booking management actions",
+              "priority": "P0",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-005-02-02-01",
+                  "title": "Create CancelBookingDialog component",
+                  "description": "Build dialog for cancelling bookings with confirmation",
+                  "filePath": "apps/web/src/components/bookings/cancel-booking-dialog.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-02-02",
+                  "title": "Create RescheduleBookingDialog component",
+                  "description": "Build dialog for rescheduling to new time slot",
+                  "filePath": "apps/web/src/components/bookings/reschedule-booking-dialog.tsx",
+                  "estimatedHours": 1.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-02-03",
+                  "title": "Implement booking notes feature",
+                  "description": "Add ability to add internal notes to bookings",
+                  "filePath": "apps/web/src/components/bookings/booking-notes.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-02-04",
+                  "title": "Create booking export functionality",
+                  "description": "Add ability to export bookings to CSV",
+                  "filePath": "apps/web/src/components/bookings/export-bookings.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-005-02-03",
+              "title": "Booking Statistics",
+              "description": "Create basic booking analytics",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-005-02-03-01",
+                  "title": "Create BookingStats component",
+                  "description": "Build dashboard widget showing total bookings this month",
+                  "filePath": "apps/web/src/components/bookings/booking-stats.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-03-02",
+                  "title": "Create cancellation rate display",
+                  "description": "Show percentage of cancelled bookings",
+                  "filePath": "apps/web/src/components/bookings/booking-stats.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-03-03",
+                  "title": "Implement upcoming bookings count",
+                  "description": "Display count of bookings in next 7 days",
+                  "filePath": "apps/web/src/components/bookings/booking-stats.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-02-03-04",
+                  "title": "Create stats query functions",
+                  "description": "Implement Convex queries for booking statistics",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-005-03",
+          "title": "Booking Notifications",
+          "description": "Implement email notifications for bookings",
+          "priority": "P0",
+          "estimatedHours": 6,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-005-03-01",
+              "title": "Email Service Integration",
+              "description": "Set up email sending service",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-005-03-01-01",
+                  "title": "Choose and configure email provider",
+                  "description": "Set up Resend or SendGrid for transactional emails",
+                  "filePath": "packages/backend/convex/lib/email.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-03-01-02",
+                  "title": "Create email template system",
+                  "description": "Build reusable email templates for different notification types",
+                  "filePath": "packages/backend/convex/lib/email-templates.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-03-01-03",
+                  "title": "Create sendBookingConfirmation function",
+                  "description": "Implement function to send confirmation email to both parties",
+                  "filePath": "packages/backend/convex/lib/email.ts",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-03-01-04",
+                  "title": "Create sendBookingReminder function",
+                  "description": "Implement function to send reminder email before booking",
+                  "filePath": "packages/backend/convex/lib/email.ts",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-005-03-02",
+              "title": "Notification Triggers",
+              "description": "Set up automatic notification triggers",
+              "priority": "P0",
+              "estimatedHours": 3,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-005-03-02-01",
+                  "title": "Trigger confirmation on booking creation",
+                  "description": "Add email send to createBooking mutation",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-03-02-02",
+                  "title": "Trigger notification on cancellation",
+                  "description": "Add email send to cancelBooking mutation",
+                  "filePath": "packages/backend/convex/bookings.ts",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-03-02-03",
+                  "title": "Create reminder cron job",
+                  "description": "Set up scheduled function to send 24-hour reminders",
+                  "filePath": "packages/backend/convex/cron.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-005-03-02-04",
+                  "title": "Implement notification preferences",
+                  "description": "Add user settings for email notification preferences",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAIN-006",
+      "title": "User Settings & Profile Management",
+      "description": "Build complete user settings and profile customization",
+      "priority": "P1",
+      "estimatedHours": 16,
+      "status": "complete",
+      "subtasks": [
+        {
+          "id": "SUB-006-01",
+          "title": "Profile Settings",
+          "description": "Create user profile management interface",
+          "priority": "P1",
+          "estimatedHours": 6,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-006-01-01",
+              "title": "Profile Form",
+              "description": "Build profile editing form",
+              "priority": "P1",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-006-01-01-01",
+                  "title": "Create ProfileForm component",
+                  "description": "Build form with name, email, bio, and avatar upload",
+                  "filePath": "apps/web/src/components/settings/profile-form.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-01-01-02",
+                  "title": "Implement avatar upload",
+                  "description": "Add image upload with Convex storage integration",
+                  "filePath": "apps/web/src/components/settings/profile-form.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-01-01-03",
+                  "title": "Create username slug editor",
+                  "description": "Build input for customizing booking page URL slug",
+                  "filePath": "apps/web/src/components/settings/profile-form.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-01-01-04",
+                  "title": "Implement username availability check",
+                  "description": "Add real-time validation for username uniqueness",
+                  "filePath": "apps/web/src/components/settings/profile-form.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-006-01-02",
+              "title": "Timezone & Localization",
+              "description": "Create timezone and locale settings",
+              "priority": "P1",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-006-01-02-01",
+                  "title": "Create TimezoneSelector component",
+                  "description": "Build dropdown for selecting user timezone",
+                  "filePath": "apps/web/src/components/settings/timezone-selector.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-01-02-02",
+                  "title": "Implement auto-detect timezone",
+                  "description": "Add option to auto-detect timezone from browser",
+                  "filePath": "apps/web/src/components/settings/timezone-selector.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-01-02-03",
+                  "title": "Create language selector",
+                  "description": "Build language selection for future i18n support",
+                  "filePath": "apps/web/src/components/settings/language-selector.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-01-02-04",
+                  "title": "Implement date format preferences",
+                  "description": "Add setting for date format (MM/DD vs DD/MM)",
+                  "filePath": "apps/web/src/components/settings/date-format-selector.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-006-02",
+          "title": "Booking Page Customization",
+          "description": "Create booking page branding and customization options",
+          "priority": "P1",
+          "estimatedHours": 6,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-006-02-01",
+              "title": "Branding Settings",
+              "description": "Build branding customization interface",
+              "priority": "P1",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-006-02-01-01",
+                  "title": "Create BrandingSettings component",
+                  "description": "Build settings page for booking page customization",
+                  "filePath": "apps/web/src/routes/settings/branding.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-02-01-02",
+                  "title": "Implement color picker",
+                  "description": "Add color picker for booking page theme color",
+                  "filePath": "apps/web/src/components/settings/color-picker.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-02-01-03",
+                  "title": "Create booking description editor",
+                  "description": "Build rich text editor for booking page description",
+                  "filePath": "apps/web/src/components/settings/description-editor.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-02-01-04",
+                  "title": "Implement booking page preview",
+                  "description": "Build live preview of booking page customization",
+                  "filePath": "apps/web/src/components/settings/booking-page-preview.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-006-02-02",
+              "title": "Booking Form Fields",
+              "description": "Create custom booking form field configuration",
+              "priority": "P1",
+              "estimatedHours": 3,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-006-02-02-01",
+                  "title": "Create CustomFieldsSettings component",
+                  "description": "Build interface for configuring booking form fields",
+                  "filePath": "apps/web/src/routes/settings/custom-fields.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-02-02-02",
+                  "title": "Implement add/remove fields",
+                  "description": "Add functionality to add custom fields to booking form",
+                  "filePath": "apps/web/src/components/settings/custom-fields-settings.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-02-02-03",
+                  "title": "Create field type selector",
+                  "description": "Build selector for text, textarea, dropdown field types",
+                  "filePath": "apps/web/src/components/settings/field-type-selector.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-02-02-04",
+                  "title": "Implement field validation settings",
+                  "description": "Add required/optional toggle for each field",
+                  "filePath": "apps/web/src/components/settings/custom-fields-settings.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-006-03",
+          "title": "Account Settings",
+          "description": "Create account management and security settings",
+          "priority": "P1",
+          "estimatedHours": 4,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-006-03-01",
+              "title": "Security Settings",
+              "description": "Build security and password management",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-006-03-01-01",
+                  "title": "Create ChangePasswordForm component",
+                  "description": "Build form for changing password",
+                  "filePath": "apps/web/src/components/settings/change-password-form.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-03-01-02",
+                  "title": "Implement two-factor authentication UI",
+                  "description": "Build 2FA setup interface (for future implementation)",
+                  "filePath": "apps/web/src/components/settings/two-factor-setup.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-03-01-03",
+                  "title": "Create active sessions list",
+                  "description": "Build view showing all active login sessions",
+                  "filePath": "apps/web/src/components/settings/active-sessions.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-006-03-02",
+              "title": "Account Actions",
+              "description": "Create account deletion and data export",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-006-03-02-01",
+                  "title": "Create DeleteAccountDialog component",
+                  "description": "Build confirmation dialog for account deletion",
+                  "filePath": "apps/web/src/components/settings/delete-account-dialog.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-03-02-02",
+                  "title": "Implement data export functionality",
+                  "description": "Add ability to export all user data as JSON",
+                  "filePath": "apps/web/src/components/settings/export-data.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-006-03-02-03",
+                  "title": "Create account deletion mutation",
+                  "description": "Implement backend mutation for account deletion with cascade",
+                  "filePath": "packages/backend/convex/users.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAIN-007",
+      "title": "Infrastructure & Deployment",
+      "description": "Set up deployment pipeline and infrastructure configuration",
+      "priority": "P0",
+      "estimatedHours": 12,
+      "status": "complete",
+      "subtasks": [
+        {
+          "id": "SUB-007-01",
+          "title": "Cloudflare Deployment",
+          "description": "Configure Cloudflare Pages and Workers deployment",
+          "priority": "P0",
+          "estimatedHours": 6,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-007-01-01",
+              "title": "Cloudflare Pages Configuration",
+              "description": "Set up Cloudflare Pages for frontend deployment",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-007-01-01-01",
+                  "title": "Create wrangler.toml configuration",
+                  "description": "Set up Wrangler config for Cloudflare deployment",
+                  "filePath": "packages/infra/wrangler.toml",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-01-01-02",
+                  "title": "Configure Cloudflare Pages build settings",
+                  "description": "Set up build command and output directory for Pages",
+                  "filePath": "apps/web/package.json",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-01-01-03",
+                  "title": "Set up environment variables in Cloudflare",
+                  "description": "Configure production environment variables in Cloudflare dashboard",
+                  "filePath": "DOCUMENTATION",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-01-01-04",
+                  "title": "Create deployment script",
+                  "description": "Build npm script for deploying to Cloudflare Pages",
+                  "filePath": "package.json",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-007-01-02",
+              "title": "Convex Deployment",
+              "description": "Configure Convex production deployment",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-007-01-02-01",
+                  "title": "Initialize Convex production project",
+                  "description": "Run convex init for production environment",
+                  "filePath": "TERMINAL",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-01-02-02",
+                  "title": "Configure Convex environment variables",
+                  "description": "Set up CONVEX_DEPLOYMENT and secrets in .env",
+                  "filePath": "packages/env/.env.production",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-01-02-03",
+                  "title": "Create Convex deployment script",
+                  "description": "Build npm script for deploying Convex functions",
+                  "filePath": "package.json",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-01-02-04",
+                  "title": "Set up Convex monitoring",
+                  "description": "Configure Convex dashboard for monitoring and logs",
+                  "filePath": "CONVEX_DASHBOARD",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-007-01-03",
+              "title": "CI/CD Pipeline",
+              "description": "Set up continuous integration and deployment",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-007-01-03-01",
+                  "title": "Create GitHub Actions workflow",
+                  "description": "Build CI workflow for testing and linting on PR",
+                  "filePath": ".github/workflows/ci.yml",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-01-03-02",
+                  "title": "Create CD workflow for production",
+                  "description": "Build CD workflow for automatic production deployment",
+                  "filePath": ".github/workflows/cd.yml",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-01-03-03",
+                  "title": "Add preview deployment for PRs",
+                  "description": "Configure Cloudflare Pages preview deployments for PRs",
+                  "filePath": ".github/workflows/preview.yml",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-007-02",
+          "title": "Monitoring & Logging",
+          "description": "Set up application monitoring and error tracking",
+          "priority": "P1",
+          "estimatedHours": 4,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-007-02-01",
+              "title": "Error Tracking",
+              "description": "Implement error tracking and reporting",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-007-02-01-01",
+                  "title": "Integrate Sentry for error tracking",
+                  "description": "Add Sentry SDK to frontend and backend",
+                  "filePath": "apps/web/src/lib/sentry.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-02-01-02",
+                  "title": "Configure error boundaries",
+                  "description": "Add React error boundaries for graceful error handling",
+                  "filePath": "apps/web/src/components/errors/error-boundary.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-02-01-03",
+                  "title": "Implement Convex function error logging",
+                  "description": "Add error logging to all Convex mutations and queries",
+                  "filePath": "packages/backend/convex/lib/logger.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-02-01-04",
+                  "title": "Create error alerting rules",
+                  "description": "Set up alerts for critical errors in Sentry dashboard",
+                  "filePath": "DOCUMENTATION",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-007-02-02",
+              "title": "Performance Monitoring",
+              "description": "Implement performance tracking",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-007-02-02-01",
+                  "title": "Add Core Web Vitals tracking",
+                  "description": "Implement Web Vitals reporting to analytics",
+                  "filePath": "apps/web/src/lib/web-vitals.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-02-02-02",
+                  "title": "Create performance budget",
+                  "description": "Define and enforce performance budgets in CI",
+                  "filePath": ".github/workflows/ci.yml",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-02-02-03",
+                  "title": "Implement Convex query performance monitoring",
+                  "description": "Add logging for slow Convex queries",
+                  "filePath": "packages/backend/convex/lib/logger.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-02-02-04",
+                  "title": "Create performance dashboard",
+                  "description": "Build internal dashboard for monitoring app performance",
+                  "filePath": "apps/web/src/routes/admin/performance.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-007-03",
+          "title": "Security Configuration",
+          "description": "Implement security best practices",
+          "priority": "P0",
+          "estimatedHours": 2,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-007-03-01",
+              "title": "Security Headers",
+              "description": "Configure security HTTP headers",
+              "priority": "P0",
+              "estimatedHours": 1,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-007-03-01-01",
+                  "title": "Configure CSP headers",
+                  "description": "Set up Content Security Policy headers in Cloudflare",
+                  "filePath": "packages/infra/wrangler.toml",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-03-01-02",
+                  "title": "Add HSTS header",
+                  "description": "Configure HTTP Strict Transport Security",
+                  "filePath": "packages/infra/wrangler.toml",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-03-01-03",
+                  "title": "Configure CORS policy",
+                  "description": "Set up proper CORS headers for API endpoints",
+                  "filePath": "apps/web/src/lib/cors.ts",
+                  "estimatedHours": 0.25,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-007-03-02",
+              "title": "Rate Limiting",
+              "description": "Implement rate limiting for API endpoints",
+              "priority": "P0",
+              "estimatedHours": 1,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-007-03-02-01",
+                  "title": "Configure Cloudflare rate limiting",
+                  "description": "Set up rate limiting rules in Cloudflare dashboard",
+                  "filePath": "DOCUMENTATION",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-007-03-02-02",
+                  "title": "Implement Convex query rate limiting",
+                  "description": "Add rate limiting middleware to Convex functions",
+                  "filePath": "packages/backend/convex/lib/rate-limit.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAIN-008",
+      "title": "Testing & Quality Assurance",
+      "description": "Implement comprehensive testing strategy",
+      "priority": "P1",
+      "estimatedHours": 20,
+      "status": "complete",
+      "subtasks": [
+        {
+          "id": "SUB-008-01",
+          "title": "Unit Testing",
+          "description": "Create unit tests for core functionality",
+          "priority": "P1",
+          "estimatedHours": 8,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-008-01-01",
+              "title": "Backend Unit Tests",
+              "description": "Test Convex functions and utilities",
+              "priority": "P1",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-008-01-01-01",
+                  "title": "Set up Vitest for Convex testing",
+                  "description": "Configure Vitest for testing Convex functions",
+                  "filePath": "packages/backend/vitest.config.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-01-01-02",
+                  "title": "Create schema validation tests",
+                  "description": "Write tests for database schema validation",
+                  "filePath": "packages/backend/convex/__tests__/schema.test.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-01-01-03",
+                  "title": "Test availability calculation logic",
+                  "description": "Write tests for time slot calculation functions",
+                  "filePath": "packages/backend/convex/__tests__/time-slots.test.ts",
+                  "estimatedHours": 1.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-01-01-04",
+                  "title": "Test booking mutations",
+                  "description": "Write tests for createBooking, cancelBooking mutations",
+                  "filePath": "packages/backend/convex/__tests__/bookings.test.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-008-01-02",
+              "title": "Frontend Unit Tests",
+              "description": "Test React components and utilities",
+              "priority": "P1",
+              "estimatedHours": 4,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-008-01-02-01",
+                  "title": "Set up React Testing Library",
+                  "description": "Configure RTL and Vitest for component testing",
+                  "filePath": "apps/web/vitest.config.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-01-02-02",
+                  "title": "Test auth form components",
+                  "description": "Write tests for SignInForm and SignUpForm",
+                  "filePath": "apps/web/src/components/auth/__tests__/sign-in-form.test.tsx",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-01-02-03",
+                  "title": "Test booking form components",
+                  "description": "Write tests for BookingForm and validation",
+                  "filePath": "apps/web/src/components/booking/__tests__/booking-form.test.tsx",
+                  "estimatedHours": 1.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-01-02-04",
+                  "title": "Test utility functions",
+                  "description": "Write tests for timezone and date utilities",
+                  "filePath": "apps/web/src/lib/__tests__/utils.test.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-008-02",
+          "title": "Integration Testing",
+          "description": "Create integration tests for user flows",
+          "priority": "P1",
+          "estimatedHours": 8,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-008-02-01",
+              "title": "E2E Test Setup",
+              "description": "Configure Playwright for end-to-end testing",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-008-02-01-01",
+                  "title": "Install and configure Playwright",
+                  "description": "Add Playwright dependencies and configuration",
+                  "filePath": "apps/web/playwright.config.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-02-01-02",
+                  "title": "Create test fixtures",
+                  "description": "Build reusable test fixtures and helpers",
+                  "filePath": "apps/web/tests/fixtures.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-02-01-03",
+                  "title": "Set up test database seeding",
+                  "description": "Create scripts for seeding test data in Convex",
+                  "filePath": "apps/web/tests/seed-data.ts",
+                  "estimatedHours": 0.75,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-008-02-02",
+              "title": "Critical User Flow Tests",
+              "description": "Test essential user journeys",
+              "priority": "P1",
+              "estimatedHours": 6,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-008-02-02-01",
+                  "title": "Test sign up and sign in flow",
+                  "description": "Create E2E test for complete auth flow",
+                  "filePath": "apps/web/tests/e2e/auth-flow.spec.ts",
+                  "estimatedHours": 1.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-02-02-02",
+                  "title": "Test calendar connection flow",
+                  "description": "Create E2E test for Google Calendar OAuth flow",
+                  "filePath": "apps/web/tests/e2e/calendar-connection.spec.ts",
+                  "estimatedHours": 1.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-02-02-03",
+                  "title": "Test complete booking flow",
+                  "description": "Create E2E test for end-to-end booking process",
+                  "filePath": "apps/web/tests/e2e/booking-flow.spec.ts",
+                  "estimatedHours": 2,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-02-02-04",
+                  "title": "Test availability management",
+                  "description": "Create E2E test for setting and updating availability",
+                  "filePath": "apps/web/tests/e2e/availability-management.spec.ts",
+                  "estimatedHours": 1,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-008-03",
+          "title": "Quality Gates",
+          "description": "Implement code quality checks",
+          "priority": "P1",
+          "estimatedHours": 4,
+          "status": "complete",
+          "miniTasks": [
+            {
+              "id": "MINI-008-03-01",
+              "title": "Linting & Formatting",
+              "description": "Configure ESLint and Prettier",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-008-03-01-01",
+                  "title": "Configure ESLint for monorepo",
+                  "description": "Set up shared ESLint config for all packages",
+                  "filePath": "packages/config/eslint.js",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-03-01-02",
+                  "title": "Configure Prettier",
+                  "description": "Set up Prettier with project-wide formatting rules",
+                  "filePath": ".prettierrc",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-03-01-03",
+                  "title": "Add lint-staged for pre-commit hooks",
+                  "description": "Configure Husky and lint-staged for automatic linting",
+                  "filePath": ".husky/pre-commit",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-03-01-04",
+                  "title": "Add TypeScript strict mode",
+                  "description": "Enable strict TypeScript configuration",
+                  "filePath": "tsconfig.json",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            },
+            {
+              "id": "MINI-008-03-02",
+              "title": "Code Coverage",
+              "description": "Implement code coverage requirements",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "complete",
+              "nanoTasks": [
+                {
+                  "id": "NANO-008-03-02-01",
+                  "title": "Configure coverage reporting",
+                  "description": "Set up Vitest coverage configuration",
+                  "filePath": "packages/backend/vitest.config.ts",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-03-02-02",
+                  "title": "Set coverage thresholds",
+                  "description": "Define minimum coverage requirements in CI",
+                  "filePath": ".github/workflows/ci.yml",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-03-02-03",
+                  "title": "Create coverage report dashboard",
+                  "description": "Set up coverage reporting to dashboard",
+                  "filePath": "DOCUMENTATION",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                },
+                {
+                  "id": "NANO-008-03-02-04",
+                  "title": "Add coverage badge to README",
+                  "description": "Create dynamic coverage badge for repository",
+                  "filePath": "README.md",
+                  "estimatedHours": 0.5,
+                  "status": "complete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAIN-009",
+      "title": "Documentation & Launch Preparation",
+      "description": "Create documentation and prepare for launch",
+      "priority": "P1",
+      "estimatedHours": 12,
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": "SUB-009-01",
+          "title": "Technical Documentation",
+          "description": "Create developer-facing documentation",
+          "priority": "P1",
+          "estimatedHours": 6,
+          "status": "pending",
+          "miniTasks": [
+            {
+              "id": "MINI-009-01-01",
+              "title": "README Setup",
+              "description": "Create comprehensive project README",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-009-01-01-01",
+                  "title": "Write project overview section",
+                  "description": "Document project purpose, tech stack, and features",
+                  "filePath": "README.md",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-01-01-02",
+                  "title": "Create getting started guide",
+                  "description": "Write setup instructions for local development",
+                  "filePath": "README.md",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-01-01-03",
+                  "title": "Document environment variables",
+                  "description": "List all required environment variables with descriptions",
+                  "filePath": "README.md",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-01-01-04",
+                  "title": "Add deployment instructions",
+                  "description": "Document production deployment process",
+                  "filePath": "README.md",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-009-01-02",
+              "title": "API Documentation",
+              "description": "Document Convex functions and API",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-009-01-02-01",
+                  "title": "Document all Convex queries",
+                  "description": "Add JSDoc comments to all query functions",
+                  "filePath": "packages/backend/convex/*.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-01-02-02",
+                  "title": "Document all Convex mutations",
+                  "description": "Add JSDoc comments to all mutation functions",
+                  "filePath": "packages/backend/convex/*.ts",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-009-01-03",
+              "title": "Architecture Documentation",
+              "description": "Create architecture diagrams and docs",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-009-01-03-01",
+                  "title": "Create system architecture diagram",
+                  "description": "Draw architecture diagram showing all components",
+                  "filePath": "docs/architecture.md",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-01-03-02",
+                  "title": "Document data flow",
+                  "description": "Create sequence diagrams for key user flows",
+                  "filePath": "docs/data-flow.md",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-01-03-03",
+                  "title": "Create database schema documentation",
+                  "description": "Document all collections and relationships",
+                  "filePath": "docs/schema.md",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-009-02",
+          "title": "User Documentation",
+          "description": "Create end-user documentation and help resources",
+          "priority": "P1",
+          "estimatedHours": 4,
+          "status": "pending",
+          "miniTasks": [
+            {
+              "id": "MINI-009-02-01",
+              "title": "Help Center",
+              "description": "Build in-app help center",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-009-02-01-01",
+                  "title": "Create HelpCenter page",
+                  "description": "Build help center page with FAQ and guides",
+                  "filePath": "apps/web/src/routes/help.tsx",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-02-01-02",
+                  "title": "Write getting started guide",
+                  "description": "Create step-by-step guide for new users",
+                  "filePath": "apps/web/src/content/getting-started.md",
+                  "estimatedHours": 0.75,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-02-01-03",
+                  "title": "Create FAQ section",
+                  "description": "Write answers to common user questions",
+                  "filePath": "apps/web/src/content/faq.md",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "id": "MINI-009-02-02",
+              "title": "Onboarding Flow",
+              "description": "Create user onboarding experience",
+              "priority": "P1",
+              "estimatedHours": 2,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-009-02-02-01",
+                  "title": "Create onboarding checklist",
+                  "description": "Build interactive checklist for new users",
+                  "filePath": "apps/web/src/components/onboarding/checklist.tsx",
+                  "estimatedHours": 1,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-02-02-02",
+                  "title": "Implement tooltips and hints",
+                  "description": "Add contextual tooltips throughout the app",
+                  "filePath": "apps/web/src/components/onboarding/tooltips.tsx",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-02-02-03",
+                  "title": "Create welcome email template",
+                  "description": "Design welcome email for new users",
+                  "filePath": "packages/backend/convex/lib/email-templates.ts",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SUB-009-03",
+          "title": "Launch Checklist",
+          "description": "Complete pre-launch verification",
+          "priority": "P0",
+          "estimatedHours": 2,
+          "status": "pending",
+          "miniTasks": [
+            {
+              "id": "MINI-009-03-01",
+              "title": "Pre-Launch Verification",
+              "description": "Complete final checks before launch",
+              "priority": "P0",
+              "estimatedHours": 2,
+              "status": "pending",
+              "nanoTasks": [
+                {
+                  "id": "NANO-009-03-01-01",
+                  "title": "Verify all environment variables",
+                  "description": "Check all production environment variables are set",
+                  "filePath": "CHECKLIST",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-03-01-02",
+                  "title": "Test production deployment",
+                  "description": "Run full E2E test suite on production environment",
+                  "filePath": "TERMINAL",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-03-01-03",
+                  "title": "Verify SSL certificates",
+                  "description": "Check HTTPS is properly configured",
+                  "filePath": "BROWSER",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-03-01-04",
+                  "title": "Test email delivery",
+                  "description": "Verify all email notifications are sending correctly",
+                  "filePath": "TEST",
+                  "estimatedHours": 0.5,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-03-01-05",
+                  "title": "Verify Google OAuth production credentials",
+                  "description": "Test OAuth flow with production Google credentials",
+                  "filePath": "TEST",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                },
+                {
+                  "id": "NANO-009-03-01-06",
+                  "title": "Create launch announcement",
+                  "description": "Write launch announcement for social media and email",
+                  "filePath": "docs/launch-announcement.md",
+                  "estimatedHours": 0.25,
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "totalMainTasks": 9,
+    "totalSubtasks": 27,
+    "totalMiniTasks": 81,
+    "totalNanoTasks": 324,
+    "totalEstimatedHours": 194,
+    "criticalPath": ["MAIN-001", "MAIN-002", "MAIN-003", "MAIN-004", "MAIN-005"],
+    "mvpScope": ["MAIN-001", "MAIN-002", "MAIN-003", "MAIN-004", "MAIN-005", "MAIN-007"]
+  }
+}
