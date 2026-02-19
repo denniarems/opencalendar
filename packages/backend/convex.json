@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/convex/schemas/convex.schema.json",
+  "node": {
+    "externalPackages": ["googleapis", "google-auth-library", "gaxios", "googleapis-common"]
+  }
+}
