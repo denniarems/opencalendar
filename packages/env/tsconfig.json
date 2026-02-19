@@ -1,0 +1,3 @@
+{
+  "extends": "@opencalendar/config/tsconfig.base.json"
+}
