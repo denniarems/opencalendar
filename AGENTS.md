@@ -20,6 +20,7 @@ bun run dev          # Start all apps in development mode
 bun run build        # Build all applications
 bun run check-types # TypeScript type checking across all packages
 bun run check       # Run oxlint + oxfmt (linting & formatting)
+bun run deploy      # Deploy all applications
 ```
 
 ### Individual Apps
@@ -29,6 +30,9 @@ bun run dev:web        # Start only the web application (port 3001)
 bun run dev:server     # Start only the backend (Convex)
 bun run dev:setup      # Setup Convex project (first-time only)
 bun run dev:native     # Run native mobile development
+bun run deploy:web     # Deploy only the web application
+bun run deploy:backend # Deploy only the backend
+bun run destroy        # Destroy infrastructure
 ```
 
 ### Web App (apps/web)
@@ -172,8 +176,11 @@ This project has specialized skills loaded for agentic coding:
 - `convex-file-storage` - File handling in Convex
 - `convex-http-actions` - HTTP endpoints
 - `convex-cron-jobs` - Scheduled tasks
+- `convex-security-check` - Security audit guidelines
 - `better-auth-best-practices` - Authentication patterns
+- `react-doctor` - React codebase health
 - `vercel-react-best-practices` - React performance
 - `vercel-composition-patterns` - React component patterns
 - `web-design-guidelines` - UI/UX guidelines
 - `turborepo` - Monorepo patterns
+- `task-manager` - Project task management
