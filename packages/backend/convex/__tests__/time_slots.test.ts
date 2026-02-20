@@ -26,7 +26,7 @@ const createMockRule = (
   isActive: overrides.isActive ?? true,
   createdAt: Date.now(),
   ...overrides,
-});
+} as any);
 
 const createMockBooking = (
   overrides: Partial<{
@@ -45,7 +45,7 @@ const createMockBooking = (
   createdAt: Date.now(),
   updatedAt: Date.now(),
   ...overrides,
-});
+} as any);
 
 const createMockException = (
   overrides: Partial<{
@@ -64,7 +64,7 @@ const createMockException = (
   reason: undefined,
   createdAt: Date.now(),
   ...overrides,
-});
+} as any);
 
 describe("Time Slots", () => {
   describe("generateTimeSlots", () => {

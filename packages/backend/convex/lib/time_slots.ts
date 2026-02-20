@@ -1,4 +1,4 @@
-import { Doc } from "./_generated/dataModel";
+import { Doc } from "../_generated/dataModel";
 
 type AvailabilityRule = Doc<"availabilityRules">;
 type AvailabilityException = Doc<"availabilityExceptions">;

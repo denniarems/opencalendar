@@ -123,9 +123,17 @@ export const pullSyncCalendar = internalAction({
     eventsProcessed: v.number(),
     error: v.optional(v.string()),
   }),
-  handler: async (ctx, args) => {
-    return await ctx.runAction(internal.lib.sync_pull.syncCalendar, {
+  handler: async (
+    ctx,
+    args,
+  ): Promise<{ success: boolean; eventsProcessed: number; error?: string }> => {
+    const result = await ctx.runAction(internal.lib.sync_pull.syncCalendar, {
       calendarId: args.calendarId,
     });
+    return {
+      success: result.success,
+      eventsProcessed: (result.eventsAdded || 0) + (result.eventsUpdated || 0),
+      error: result.errors && result.errors.length > 0 ? result.errors.join(", ") : undefined,
+    };
   },
 });

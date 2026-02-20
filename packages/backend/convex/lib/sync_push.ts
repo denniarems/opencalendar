@@ -15,7 +15,10 @@ export const pushBookingToGoogle = internalAction({
     googleEventId: v.optional(v.string()),
     error: v.optional(v.string()),
   }),
-  handler: async (ctx, args) => {
+  handler: async (
+    ctx,
+    args,
+  ): Promise<{ success: boolean; googleEventId?: string; error?: string }> => {
     const data = await ctx.runQuery(internal.sync_db.getBookingWithCalendar, {
       bookingId: args.bookingId,
     });
@@ -70,7 +73,7 @@ export const pushBookingToGoogle = internalAction({
         },
       });
 
-      return { success: true, googleEventId: response.data.id };
+      return { success: true, googleEventId: response.data.id ?? undefined };
     } catch (error) {
       return {
         success: false,
@@ -89,7 +92,10 @@ export const createBookingInGoogle = internalAction({
     googleEventId: v.optional(v.string()),
     error: v.optional(v.string()),
   }),
-  handler: async (ctx, args) => {
+  handler: async (
+    ctx,
+    args,
+  ): Promise<{ success: boolean; googleEventId?: string; error?: string }> => {
     const data = await ctx.runQuery(internal.sync_db.getBookingWithCalendar, {
       bookingId: args.bookingId,
     });
@@ -136,7 +142,7 @@ export const createBookingInGoogle = internalAction({
         externalEventId: response.data.id as string,
       });
 
-      return { success: true, googleEventId: response.data.id };
+      return { success: true, googleEventId: response.data.id ?? undefined };
     } catch (error) {
       return {
         success: false,
@@ -154,7 +160,10 @@ export const deleteBookingFromGoogle = internalAction({
     success: v.boolean(),
     error: v.optional(v.string()),
   }),
-  handler: async (ctx, args) => {
+  handler: async (
+    ctx,
+    args,
+  ): Promise<{ success: boolean; error?: string }> => {
     const data = await ctx.runQuery(internal.sync_db.getBookingWithCalendar, {
       bookingId: args.bookingId,
     });

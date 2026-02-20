@@ -11,6 +11,7 @@ import {
   RescheduleBookingDialog,
 } from "@/components/bookings/bookings-list";
 import { ExportBookings } from "@/components/bookings/export-bookings";
+import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/bookings")({
@@ -115,24 +116,29 @@ function BookingsPage() {
   };
 
   return (
-    <div className="container mx-auto max-w-4xl py-8">
-      <h1 className="mb-6 text-3xl font-bold">My Bookings</h1>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">My Bookings</h1>
+        <p className="text-muted-foreground mt-2">Manage all your upcoming and past calendar events.</p>
+      </div>
 
       {currentUser?._id && <BookingStats userId={currentUser._id} className="mb-6" />}
 
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <BookingFilters filter={filter} onFilterChange={setFilter} />
-        <div className="flex gap-2">
-          <BookingSearch value={searchQuery} onChange={setSearchQuery} className="w-full sm:w-64" />
-          <ExportBookings bookings={filteredBookings || []} />
+      <Card className="border-border/50 shadow-sm p-6 bg-card/50 backdrop-blur-sm">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <BookingFilters filter={filter} onFilterChange={setFilter} />
+          <div className="flex gap-2">
+            <BookingSearch value={searchQuery} onChange={setSearchQuery} className="w-full sm:w-64 bg-background" />
+            <ExportBookings bookings={filteredBookings || []} />
+          </div>
         </div>
-      </div>
 
-      <BookingsList
-        bookings={filteredBookings || []}
-        isLoading={!bookings}
-        onBookingClick={handleBookingClick}
-      />
+        <BookingsList
+          bookings={filteredBookings || []}
+          isLoading={!bookings}
+          onBookingClick={handleBookingClick}
+        />
+      </Card>
 
       <CancelBookingDialog
         open={!!bookingToCancel && !bookingToReschedule}
