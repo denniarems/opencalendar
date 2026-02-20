@@ -5,7 +5,7 @@
     "": {
       "name": "opencode-plugins",
       "dependencies": {
-        "@opencode-ai/plugin": "1.2.8",
+        "@opencode-ai/plugin": "1.2.9",
       },
       "devDependencies": {
         "detect-terminal": "2.0.0",
@@ -16,9 +16,9 @@
     },
   },
   "packages": {
-    "@opencode-ai/plugin": ["@opencode-ai/plugin@1.2.8", "", { "dependencies": { "@opencode-ai/sdk": "1.2.8", "zod": "4.1.8" } }, "sha512-4aGLoSEDx+8EOVi7PMz8+maW5vGEVsucLySvQsLJDP4u7OPV694J8aaX2XET2kUu4x5lrzxWpJF782tf8kAd4g=="],
+    "@opencode-ai/plugin": ["@opencode-ai/plugin@1.2.9", "", { "dependencies": { "@opencode-ai/sdk": "1.2.9", "zod": "4.1.8" } }, "sha512-lmhF0QoLnA663NwX1gXfvcqPX7+CWeSSFFmjHzfkih0iWEnEw7aIJ8Nf1p4uwoHaNBkQ4O/aKW/5/mS5GrtElQ=="],
 
-    "@opencode-ai/sdk": ["@opencode-ai/sdk@1.2.8", "", {}, "sha512-02pu96kcWlMsy0jU5nsZQ7MVA+LfzdI1BCx4F3fxrbb7gCVGoy8N9M1Py1ZON+bzm+sSMbRsD52Jh0GAEtAVSA=="],
+    "@opencode-ai/sdk": ["@opencode-ai/sdk@1.2.9", "", {}, "sha512-/CYOxGN93q1B/Piog2nXB1GlAs5MZJ0PvY0lhpvSxdKmXtm5o9qX5poZZRTWCUhhuJfzHZ9Ute3ojwpen7s7Rw=="],
 
     "detect-terminal": ["detect-terminal@2.0.0", "", {}, "sha512-94Pxgtl45fB4DAfC/dmSNQglU0En4iAmMm5kn8iycZ3lnxWBtWpW622T7WkPEomN9rn7P8LDQbQjPIoyerZW0g=="],
 
