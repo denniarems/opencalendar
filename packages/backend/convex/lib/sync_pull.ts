@@ -1,7 +1,10 @@
 "use node";
 
-import { internalAction } from "../_generated/server";
+import { action, internalAction } from "../_generated/server";
+import { internal } from "../_generated/api";
 import { v } from "convex/values";
+import pkg from "googleapis";
+const { google } = pkg;
 
 export const syncCalendar = internalAction({
   args: {
@@ -14,7 +17,9 @@ export const syncCalendar = internalAction({
     errors: v.array(v.string()),
   }),
   handler: async (ctx, args) => {
-    const calendar = await ctx.db.get(args.calendarId);
+    const calendar = await ctx.runQuery(internal.sync_db.getCalendar, {
+      calendarId: args.calendarId,
+    });
 
     if (!calendar) {
       return { success: false, eventsAdded: 0, eventsUpdated: 0, errors: ["Calendar not found"] };
@@ -30,8 +35,6 @@ export const syncCalendar = internalAction({
     }
 
     try {
-      const { google } = await import("googleapis");
-
       const oauth2Client = new google.auth.OAuth2(
         process.env.GOOGLE_CLIENT_ID,
         process.env.GOOGLE_CLIENT_SECRET,
@@ -71,23 +74,15 @@ export const syncCalendar = internalAction({
             ? new Date(event.end.dateTime).getTime()
             : startTime + 30 * 60 * 1000;
 
-          const existingBookings = await ctx.db
-            .query("bookings")
-            .withIndex("ownerId_startTime", (q: any) => q.eq("ownerId", calendar.userId))
-            .filter((q: any) =>
-              q.and(
-                q.eq(q.field("externalEventId"), event.id),
-                q.eq(q.field("ownerId"), calendar.userId),
-              ),
-            )
-            .first();
+          const updated = await ctx.runMutation(internal.sync_db.syncEventToBooking, {
+            calendarId: args.calendarId,
+            userId: calendar.userId,
+            externalEventId: event.id,
+            startTime,
+            endTime,
+          });
 
-          if (existingBookings) {
-            await ctx.db.patch("bookings", existingBookings._id, {
-              startTime,
-              endTime,
-              updatedAt: Date.now(),
-            });
+          if (updated) {
             eventsUpdated++;
           }
         } catch (eventError) {
@@ -97,15 +92,16 @@ export const syncCalendar = internalAction({
         }
       }
 
-      await ctx.db.patch("calendars", args.calendarId, {
-        lastSyncedAt: Date.now(),
-        syncStatus: "active",
+      await ctx.runMutation(internal.sync_db.updateCalendarStatus, {
+        calendarId: args.calendarId,
+        status: "active",
       });
 
       return { success: true, eventsAdded, eventsUpdated, errors };
     } catch (error) {
-      await ctx.db.patch("calendars", args.calendarId, {
-        syncStatus: "error",
+      await ctx.runMutation(internal.sync_db.updateCalendarStatus, {
+        calendarId: args.calendarId,
+        status: "error",
       });
 
       return {
@@ -128,6 +124,8 @@ export const pullSyncCalendar = internalAction({
     error: v.optional(v.string()),
   }),
   handler: async (ctx, args) => {
-    return await syncCalendar({ calendarId: args.calendarId });
+    return await ctx.runAction(internal.lib.sync_pull.syncCalendar, {
+      calendarId: args.calendarId,
+    });
   },
 });

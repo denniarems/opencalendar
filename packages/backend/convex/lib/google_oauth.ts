@@ -1,9 +1,10 @@
 "use node";
 
-import { google, OAuth2Client } from "googleapis";
+import pkg from "googleapis";
+const { google } = pkg;
 
 export function generateOAuthUrl(state: string): string {
-  const oauth2Client = new OAuth2Client(
+  const oauth2Client = new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
     getRedirectUri(),
@@ -25,7 +26,7 @@ export async function exchangeCodeForTokens(code: string): Promise<{
   refreshToken: string;
   expiresAt: number;
 }> {
-  const oauth2Client = new OAuth2Client(
+  const oauth2Client = new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
     getRedirectUri(),

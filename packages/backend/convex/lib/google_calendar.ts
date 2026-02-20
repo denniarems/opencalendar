@@ -1,6 +1,8 @@
 "use node";
 
-import { google, calendar_v3, OAuth2Client } from "googleapis";
+import pkg from "googleapis";
+const { google } = pkg;
+import type { calendar_v3, Auth } from "googleapis";
 
 export interface GoogleCalendarCredentials {
   accessToken: string;
@@ -88,15 +90,17 @@ export async function createGoogleCalendarClient(
 }
 
 export async function refreshAccessToken(
-  oauth2Client: google.auth.OAuth2,
-): Promise<google.auth.OAuth2> {
+  oauth2Client: Auth.OAuth2Client,
+): Promise<Auth.OAuth2Client> {
   return new Promise((resolve, reject) => {
-    oauth2Client.refreshAccessToken((err, tokens) => {
+    oauth2Client.refreshAccessToken((err: Error | null, tokens?: Auth.Credentials | null) => {
       if (err) {
         reject(err);
         return;
       }
-      oauth2Client.setCredentials(tokens);
+      if (tokens) {
+        oauth2Client.setCredentials(tokens);
+      }
       resolve(oauth2Client);
     });
   });
@@ -141,7 +145,7 @@ export async function fetchCalendarEvents(
 
     return {
       events: response.data.items || [],
-      nextSyncToken: response.data.nextSyncToken,
+      nextSyncToken: response.data.nextSyncToken || undefined,
     };
   }, "fetchCalendarEvents");
 }
@@ -229,7 +233,7 @@ export async function deleteGoogleEvent(
   }, "deleteGoogleEvent");
 }
 
-export async function revokeToken(oauth2Client: google.auth.OAuth2): Promise<void> {
+export async function revokeToken(oauth2Client: Auth.OAuth2Client): Promise<void> {
   const credentials = oauth2Client.credentials;
   if (credentials.access_token) {
     try {

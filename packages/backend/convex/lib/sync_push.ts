@@ -1,7 +1,10 @@
 "use node";
 
-import { internalAction } from "../_generated/server";
+import { action, internalAction } from "../_generated/server";
+import { internal } from "../_generated/api";
 import { v } from "convex/values";
+import pkg from "googleapis";
+const { google } = pkg;
 
 export const pushBookingToGoogle = internalAction({
   args: {
@@ -13,29 +16,25 @@ export const pushBookingToGoogle = internalAction({
     error: v.optional(v.string()),
   }),
   handler: async (ctx, args) => {
-    const booking = await ctx.db.get(args.bookingId);
+    const data = await ctx.runQuery(internal.sync_db.getBookingWithCalendar, {
+      bookingId: args.bookingId,
+    });
 
-    if (!booking) {
+    if (!data) {
       return { success: false, error: "Booking not found" };
     }
+
+    const { booking, calendar } = data;
 
     if (!booking.externalEventId) {
       return { success: false, error: "No external event ID" };
     }
-
-    const calendar = await ctx.db
-      .query("calendars")
-      .withIndex("userId", (q: any) => q.eq("userId", booking.ownerId))
-      .filter((q: any) => q.eq(q.field("syncStatus"), "active"))
-      .first();
 
     if (!calendar) {
       return { success: false, error: "No active calendar" };
     }
 
     try {
-      const { google } = await import("googleapis");
-
       const oauth2Client = new google.auth.OAuth2(
         process.env.GOOGLE_CLIENT_ID,
         process.env.GOOGLE_CLIENT_SECRET,
@@ -91,25 +90,21 @@ export const createBookingInGoogle = internalAction({
     error: v.optional(v.string()),
   }),
   handler: async (ctx, args) => {
-    const booking = await ctx.db.get(args.bookingId);
+    const data = await ctx.runQuery(internal.sync_db.getBookingWithCalendar, {
+      bookingId: args.bookingId,
+    });
 
-    if (!booking) {
+    if (!data) {
       return { success: false, error: "Booking not found" };
     }
 
-    const calendar = await ctx.db
-      .query("calendars")
-      .withIndex("userId", (q: any) => q.eq("userId", booking.ownerId))
-      .filter((q: any) => q.eq(q.field("syncStatus"), "active"))
-      .first();
+    const { booking, calendar } = data;
 
     if (!calendar) {
       return { success: false, error: "No active calendar" };
     }
 
     try {
-      const { google } = await import("googleapis");
-
       const oauth2Client = new google.auth.OAuth2(
         process.env.GOOGLE_CLIENT_ID,
         process.env.GOOGLE_CLIENT_SECRET,
@@ -136,8 +131,9 @@ export const createBookingInGoogle = internalAction({
         },
       });
 
-      await ctx.db.patch("bookings", args.bookingId, {
-        externalEventId: response.data.id,
+      await ctx.runMutation(internal.sync_db.updateBookingExternalId, {
+        bookingId: args.bookingId,
+        externalEventId: response.data.id as string,
       });
 
       return { success: true, googleEventId: response.data.id };
@@ -159,29 +155,25 @@ export const deleteBookingFromGoogle = internalAction({
     error: v.optional(v.string()),
   }),
   handler: async (ctx, args) => {
-    const booking = await ctx.db.get(args.bookingId);
+    const data = await ctx.runQuery(internal.sync_db.getBookingWithCalendar, {
+      bookingId: args.bookingId,
+    });
 
-    if (!booking) {
+    if (!data) {
       return { success: false, error: "Booking not found" };
     }
+
+    const { booking, calendar } = data;
 
     if (!booking.externalEventId) {
       return { success: true };
     }
-
-    const calendar = await ctx.db
-      .query("calendars")
-      .withIndex("userId", (q: any) => q.eq("userId", booking.ownerId))
-      .filter((q: any) => q.eq(q.field("syncStatus"), "active"))
-      .first();
 
     if (!calendar) {
       return { success: true };
     }
 
     try {
-      const { google } = await import("googleapis");
-
       const oauth2Client = new google.auth.OAuth2(
         process.env.GOOGLE_CLIENT_ID,
         process.env.GOOGLE_CLIENT_SECRET,
