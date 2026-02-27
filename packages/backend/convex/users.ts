@@ -1,6 +1,5 @@
 import { query, mutation } from "./_generated/server";
-import { v } from "convex/values";
-import { ConvexError } from "convex/values";
+import { ConvexError, v } from "convex/values";
 
 /**
  * Query: getUserByAuthId
@@ -337,7 +336,7 @@ export const exportUserData = query({
     exportedAt: v.number(),
   }),
   handler: async (ctx, args) => {
-    const user = await ctx.db.get("users", args.userId);
+    const user = await ctx.db.get(args.userId);
     if (!user) {
       throw new ConvexError("User not found");
     }

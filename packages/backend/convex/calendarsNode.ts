@@ -6,7 +6,7 @@ import { v } from "convex/values";
 function getRedirectUri(): string {
   const deployment = process.env.CONVEX_DEPLOYMENT;
   if (deployment?.includes("dev")) {
-    return "http://localhost:3000/auth/google/callback";
+    return "http://localhost:3001/auth/google/callback";
   }
   return process.env.SITE_URL + "/auth/google/callback";
 }

@@ -1,6 +1,5 @@
 import { query, mutation } from "./_generated/server";
-import { v } from "convex/values";
-import { ConvexError } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import {
   sendEmail,
@@ -215,7 +214,7 @@ export const cancelBooking = mutation({
       throw new ConvexError("Booking not found");
     }
 
-    const owner = await ctx.db.get(booking.ownerId as Id<"users">);
+    const owner = await ctx.db.get(booking.ownerId);
     if (!owner) {
       throw new ConvexError("Owner not found");
     }

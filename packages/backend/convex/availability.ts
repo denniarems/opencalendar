@@ -1,6 +1,5 @@
 import { query, mutation } from "./_generated/server";
-import { v } from "convex/values";
-import { ConvexError } from "convex/values";
+import { ConvexError, v } from "convex/values";
 
 /**
  * Query: getAvailabilityRules
@@ -122,6 +121,14 @@ export const getAvailableSlotsForRange = query({
   handler: async (ctx, args) => {
     const slotsByDate: Record<string, { startTime: number; endTime: number }[]> = {};
 
+    const settings = await ctx.db
+      .query("userSettings")
+      .withIndex("userId", (q) => q.eq("userId", args.userId))
+      .first();
+
+    const slotDuration = settings?.defaultBookingDuration ?? 30;
+    const bufferTime = settings?.bufferTime ?? 0;
+
     const currentDate = new Date(args.startDate);
     while (currentDate.getTime() < args.endDate) {
       const dayStart = new Date(currentDate);
@@ -149,14 +156,6 @@ export const getAvailableSlotsForRange = query({
           ),
         )
         .collect();
-
-      const settings = await ctx.db
-        .query("userSettings")
-        .withIndex("userId", (q) => q.eq("userId", args.userId))
-        .first();
-
-      const slotDuration = settings?.defaultBookingDuration || 30;
-      const bufferTime = settings?.bufferTime || 0;
 
       const dateKey = dayStart.toISOString().split("T")[0];
       slotsByDate[dateKey] = [];
