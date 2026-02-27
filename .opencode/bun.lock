@@ -5,6 +5,7 @@
     "": {
       "name": "opencode-plugins",
       "dependencies": {
+        "@kilocode/plugin": "7.0.29",
         "@opencode-ai/plugin": "1.2.9",
       },
       "devDependencies": {
@@ -16,6 +17,10 @@
     },
   },
   "packages": {
+    "@kilocode/plugin": ["@kilocode/plugin@7.0.29", "", { "dependencies": { "@kilocode/sdk": "7.0.29", "zod": "4.1.8" } }, "sha512-zuTI7Io1zARBA/fjlNps663YItVgpESB7REhodJTki0WfjwG7AxVNKg1oBg2hMTCFw94VP6a2x+esdeDh+T71Q=="],
+
+    "@kilocode/sdk": ["@kilocode/sdk@7.0.29", "", {}, "sha512-CRgGNtNNjN/ANmgRHvthvsTdZG0OTuV3IhP9v+qzsugdDPRXVzah6nTCWzhBXuMGvpJKA0kgeNixitOQUC2fOw=="],
+
     "@opencode-ai/plugin": ["@opencode-ai/plugin@1.2.9", "", { "dependencies": { "@opencode-ai/sdk": "1.2.9", "zod": "4.1.8" } }, "sha512-lmhF0QoLnA663NwX1gXfvcqPX7+CWeSSFFmjHzfkih0iWEnEw7aIJ8Nf1p4uwoHaNBkQ4O/aKW/5/mS5GrtElQ=="],
 
     "@opencode-ai/sdk": ["@opencode-ai/sdk@1.2.9", "", {}, "sha512-/CYOxGN93q1B/Piog2nXB1GlAs5MZJ0PvY0lhpvSxdKmXtm5o9qX5poZZRTWCUhhuJfzHZ9Ute3ojwpen7s7Rw=="],
@@ -27,6 +32,8 @@
     "unique-names-generator": ["unique-names-generator@4.7.1", "", {}, "sha512-lMx9dX+KRmG8sq6gulYYpKWZc9RlGsgBR6aoO8Qsm3qvkSJ+3rAymr+TnV8EDMrIrwuFJ4kruzMWM/OpYzPoow=="],
 
     "zod": ["zod@4.3.5", "", {}, "sha512-k7Nwx6vuWx1IJ9Bjuf4Zt1PEllcwe7cls3VNzm4CQ1/hgtFUK2bRNG3rvnpPUhFjmqJKAKtjV576KnUkHocg/g=="],
+
+    "@kilocode/plugin/zod": ["zod@4.1.8", "", {}, "sha512-5R1P+WwQqmmMIEACyzSvo4JXHY5WiAFHRMg+zBZKgKS+Q1viRa0C1hmUKtHltoIFKtIdki3pRxkmpP74jnNYHQ=="],
 
     "@opencode-ai/plugin/zod": ["zod@4.1.8", "", {}, "sha512-5R1P+WwQqmmMIEACyzSvo4JXHY5WiAFHRMg+zBZKgKS+Q1viRa0C1hmUKtHltoIFKtIdki3pRxkmpP74jnNYHQ=="],
   }
